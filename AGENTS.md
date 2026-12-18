@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All page copy, the project list and contact links live in `src/content/site.ts`; routes only render it. Why: content changes often and must not require touching layout code.
