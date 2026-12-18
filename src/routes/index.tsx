@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import heroAsset from "@/assets/hero-peak.jpg.asset.json";
+import heroVideoAsset from "@/assets/mountain-loop.mp4.asset.json";
 import logoAsset from "@/assets/wolf-logo.png.asset.json";
 import { contacts, pillars, projects, site, type Project } from "@/content/site";
 
@@ -102,6 +103,18 @@ function Hero() {
         alt="Silhueta de uma pessoa no topo de uma montanha sob nuvens escuras"
         fetchPriority="high"
         className="absolute inset-0 -z-20 size-full object-cover object-right"
+      />
+      {/* Muted looping version of the same shot; the photo stays underneath as poster and for reduced motion. */}
+      <video
+        src={heroVideoAsset.url}
+        poster={heroAsset.url}
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden
+        tabIndex={-1}
+        className="absolute inset-0 -z-20 size-full object-cover object-right motion-reduce:hidden"
       />
       <img
         src={logoAsset.url}
