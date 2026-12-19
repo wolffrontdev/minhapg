@@ -86,7 +86,6 @@ export const projects: Project[] = [
   },
 ];
 
-// Placeholder until the real GitHub link arrives.
 export const contacts = [
-  { label: "GitHub", value: "github.com/seu-usuario", href: "https://github.com/" },
+  { label: "GitHub", value: "github.com/wolffrontdev", href: "https://github.com/wolffrontdev" },
 ];
