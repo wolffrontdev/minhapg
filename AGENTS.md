@@ -30,4 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- All page copy, the project list and contact links live in `src/content/site.ts`; routes only render it. Why: content changes often and must not require touching layout code.
+- Page copy and contact links live in `src/content/site.ts`; routes only render it. Why: content changes often and must not require touching layout code.
+- The project list lives in the `projects` database table and is edited in `/admin`, never hard-coded. Why: the owner adds cards himself without a code change.
+- Only accounts with the `admin` row in `user_roles` may write projects or preview images; every write server function re-checks it and RLS enforces it. Why: the admin page guard alone protects nothing.
+- Preview images sit in the private `project-previews` bucket and reach visitors as signed links made on the server. Why: the workspace blocks public buckets.

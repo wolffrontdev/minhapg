@@ -1,19 +1,5 @@
-// All editable page content lives here: name, texts, projects and contact links.
-
-export type Project = {
-  name: string;
-  summary: string;
-  category: string;
-  /** Pre-release label shown on the card, such as "v0.3.0-beta". */
-  version: string;
-  stack: string[];
-  /** Screenshot of the pre-release page. Leave out until there is a real one. */
-  preview?: string;
-  /** Link to the pre-release page. Leave out until there is a real link. */
-  url?: string;
-  /** Source code. Leave out until there is a real link. */
-  repo?: string;
-};
+// All editable page copy lives here: name, texts and contact links.
+// Projects live in the database and are managed in the /admin page.
 
 export const site = {
   name: "Wolfdev",
@@ -38,51 +24,6 @@ export const pillars = [
   {
     title: "Evolução",
     text: "Cada projeto ensina algo que entra no próximo. Nada fica parado.",
-  },
-];
-
-export const projects: Project[] = [
-  {
-    name: "Alcateia",
-    summary: "Painel para times pequenos acompanharem tarefas, prazos e entregas em um só lugar.",
-    category: "Aplicação web",
-    version: "v0.4.0-beta",
-    stack: ["React", "TypeScript", "PostgreSQL"],
-  },
-  {
-    name: "Rastro",
-    summary: "Registro de hábitos e treinos com gráficos de constância semana a semana.",
-    category: "Aplicativo",
-    version: "v0.2.1-alpha",
-    stack: ["React Native", "Expo", "SQLite"],
-  },
-  {
-    name: "Uivo",
-    summary: "Serviço de avisos que dispara alertas quando um site sai do ar ou fica lento.",
-    category: "Ferramenta",
-    version: "v0.9.0-rc",
-    stack: ["Node.js", "Redis", "Docker"],
-  },
-  {
-    name: "Presa",
-    summary: "Extensão de navegador que bloqueia distrações durante blocos de foco.",
-    category: "Extensão",
-    version: "v0.3.0-beta",
-    stack: ["TypeScript", "Chrome API"],
-  },
-  {
-    name: "Trilha",
-    summary: "Gerador de documentação a partir de comentários no código, pronto para publicar.",
-    category: "Linha de comando",
-    version: "v0.1.5-alpha",
-    stack: ["Go", "Markdown"],
-  },
-  {
-    name: "Matilha UI",
-    summary: "Conjunto de componentes escuros e minimalistas usado nos meus próprios projetos.",
-    category: "Biblioteca",
-    version: "v0.6.0-beta",
-    stack: ["React", "Tailwind CSS", "Storybook"],
   },
 ];
 

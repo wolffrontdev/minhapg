@@ -1,10 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import heroAsset from "@/assets/hero-peak.jpg.asset.json";
 import heroVideoAsset from "@/assets/mountain-loop.mp4.asset.json";
 import logoAsset from "@/assets/wolf-logo.png.asset.json";
-import { contacts, pillars, projects, site, type Project } from "@/content/site";
+import { contacts, pillars, site } from "@/content/site";
+import { lovable } from "@/integrations/lovable-client";
+import { projectsQueryOptions, type Project } from "@/lib/projects";
 
 // No og:image here: the hero is a relative asset URL, so hosting supplies the preview.
 export const Route = createFileRoute("/")({
@@ -26,8 +29,31 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  loader: ({ context }) => {
+    return context.queryClient.ensureQueryData(projectsQueryOptions()).then(() => undefined);
+  },
   component: Index,
+  errorComponent: IndexError,
+  notFoundComponent: () => <IndexMessage text="Esta página não existe." />,
 });
+
+function IndexMessage({ text }: { text: string }) {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-6 text-center">
+      <div>
+        <p className="text-sm text-muted-foreground">{text}</p>
+        <a href="/" className="label-caps mt-6 inline-block border border-input px-7 py-4">
+          Recarregar
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function IndexError({ error }: ErrorComponentProps) {
+  console.error(error);
+  return <IndexMessage text="A página não carregou. Tente de novo em instantes." />;
+}
 
 const nav = [
   { label: "Início", href: "#inicio" },
@@ -57,6 +83,7 @@ function Index() {
 }
 
 function Header() {
+  const { data: session } = lovable.auth.useSession();
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/70 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
@@ -86,6 +113,11 @@ function Header() {
           >
             Projetos
           </a>
+          {session ? (
+            <Link to="/admin" className="label-caps text-olive transition-colors hover:text-foreground">
+              Painel
+            </Link>
+          ) : null}
         </nav>
       </div>
     </header>
@@ -215,9 +247,9 @@ function ProjectPreview({ project }: { project: Project }) {
         <span className="size-1.5 rounded-full bg-silver-dim/60" />
         <span className="size-1.5 rounded-full bg-silver-dim/30" />
       </div>
-      {project.preview ? (
+      {project.previewUrl ? (
         <img
-          src={project.preview}
+          src={project.previewUrl}
           alt={`Prévia da página ${project.name}`}
           loading="lazy"
           className="h-[calc(100%-1.75rem)] w-full object-cover object-top grayscale transition duration-500 group-hover:grayscale-0"
@@ -234,7 +266,7 @@ function ProjectPreview({ project }: { project: Project }) {
         </div>
       )}
       <span className="label-caps absolute right-3 bottom-3 border border-olive bg-background/80 px-2.5 py-1.5 text-foreground">
-        Pré-release · {project.version}
+        {["Pré-release", project.version].filter(Boolean).join(" · ")}
       </span>
     </div>
   );
@@ -262,7 +294,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </li>
           ))}
         </ul>
-        {(project.url ?? project.repo) ? (
+        {(project.url ?? project.repoUrl) ? (
           <div className="mt-8 flex flex-wrap gap-6 border-t border-border pt-5">
             {project.url ? (
               <a
@@ -274,9 +306,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 Ver pré-release <ArrowUpRight className="size-3.5" aria-hidden />
               </a>
             ) : null}
-            {project.repo ? (
+            {project.repoUrl ? (
               <a
-                href={project.repo}
+                href={project.repoUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="label-caps inline-flex items-center gap-2 text-muted-foreground hover:text-foreground"
@@ -292,6 +324,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 function Projects() {
+  const { data: projects } = useSuspenseQuery(projectsQueryOptions());
   return (
     <section id="projetos" className="border-t border-border">
       <div className="mx-auto max-w-6xl px-6 py-24">
@@ -303,7 +336,7 @@ function Projects() {
         </div>
         <div className="mt-14 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, i) => (
-            <ProjectCard key={project.name} project={project} index={i} />
+            <ProjectCard key={project.id} project={project} index={i} />
           ))}
         </div>
       </div>
